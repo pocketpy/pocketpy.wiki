@@ -7,5 +7,5 @@ I usually work on open source PyData repositories and would love to contribute a
 
 ## Project Outline
 
-The project plan was focused on adding the core routines of `NumPy`, namely the **array** and the **random** module to `pocketpy`. \
+The project was focused on adding the core routines of `NumPy`, namely the **array** and the **random** module to `pocketpy`. \
 For an in depth understanding of the proposed plan, you can go through my submitted [proposal](https://docs.google.com/document/d/1N4hVX-nzM6jffhwt5d3Av6VljYRDrLSdLh6lnVHM1HA/edit).
