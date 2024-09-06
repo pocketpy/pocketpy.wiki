@@ -68,7 +68,7 @@ b. **[pybind11](https://github.com/pybind/pybind11)**
 
 **2.**  Investigate slower build in Windows MSVC machines. Some potential reasons for that are -
 * Slow **xtensor** implementations or inclusion of many interlinked external headers.
-* Our dispatch mechanism logic is slow. We can try dispatching on the python side directly and check if that eases out the build time.
+* Our dispatch mechanism logic can be slow. We can try dispatching on the python side directly and check if that eases out the build time.
 * Custom **pybind** implementation in **pocketpy** is slow. Since the numpy code was first implemented for original pybind11 and then modified in accordance with our pybind, this can be tested and ruled out with relative ease.
 
   The best method for accurately figuring this out is to use build profilers. Throughout GSoC I did my development on a MAC OS, so I never fell prey to slower builds but I do plan to get my hands on a Windows MSVC machine and try this out. If there are any bottlenecks, I would like to report and get them fixed.
