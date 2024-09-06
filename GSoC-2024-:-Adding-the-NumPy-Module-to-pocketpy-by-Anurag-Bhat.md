@@ -29,7 +29,7 @@ b. **[pybind11](https://github.com/pybind/pybind11)**
 
 **4.** **Phase 3**
 * Make custom implementations to **optimize disk space** and **improve xtensor results**.
-* Resolve bugs which come up during testing and prepare final pull requests for **`pocketpy v1.x`** / **`pocketpy v2`**.
+* Resolve bugs which come up during testing and prepare final pull requests for **pocketpy v1.x** / **pocketpy v2**.
 
 ## Functionality 
 
