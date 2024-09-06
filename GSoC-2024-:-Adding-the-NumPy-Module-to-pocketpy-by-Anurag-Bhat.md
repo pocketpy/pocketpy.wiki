@@ -6,9 +6,9 @@ I am [Anurag Bhat](https://github.com/faze-geek), a fourth-year undergraduate st
 I usually work on open source PyData repositories and would love to contribute and collaborate on interesting projects.
 
 ## Overview
-**`pocketpy`** is a lightweight Python interpreter primarily designed for game scripting, boasting a vast feature set encompassing various Python modules. It's competitive performance and elegant syntax have made it a user choice for scientific computations. To enhance its capabilities, this project focuses on adding the core feature set from the **`NumPy`** library to **`pocketpy`**.
+**pocketpy** is a lightweight Python interpreter primarily designed for game scripting, boasting a vast feature set encompassing various Python modules. It's competitive performance and elegant syntax have made it a user choice for scientific computations. To enhance its capabilities, this project focuses on adding the core feature set from the **NumPy** library to **pocketpy**.
 
-For an in depth understanding of the idea, you can go through my submitted [proposal](https://docs.google.com/document/d/1N4hVX-nzM6jffhwt5d3Av6VljYRDrLSdLh6lnVHM1HA/edit). The project focused on adding the core routines of **`NumPy`**, namely the **array** and the **random** module to **`pocketpy`**. 
+For an in depth understanding of the idea, you can go through my submitted [proposal](https://docs.google.com/document/d/1N4hVX-nzM6jffhwt5d3Av6VljYRDrLSdLh6lnVHM1HA/edit). The project focused on adding the core routines of **NumPy**, namely the **array** and the **random** module to **pocketpy**. 
 
 ## Phase by Phase Synopsis
 
