@@ -4,6 +4,7 @@
 
 #### Summary
 1. Implement pybind11 for bindings
+2. Implement numpy bindings using a custom pybind implementation. 
 
 
 
