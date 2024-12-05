@@ -1,9 +1,11 @@
 
 ## 命名规范
 
-+ 类名，`CamelCase`
-+ 函数和变量名，`snake_case`
-+ 常量名，`UPPER_CASE_CONST`或者`CamelCase`
++ 类，`CamelCase`
++ 函数和变量，`snake_case`
++ 常量和枚举，`UPPER_CASE`或者`CamelCase`
++ 匿名索引变量，`_0`，`_1`，`_2`
++ 丢弃的变量，`_`
 
 ### 使用缩写
 
