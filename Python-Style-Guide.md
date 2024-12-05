@@ -1,8 +1,18 @@
 
 ## 命名规范
 
++ 类名，`CamelCase`
++ 函数和变量名，`snake_case`
++ 常量名，`UPPER_CASE_CONST`或者`CamelCase`
+
 ### 使用缩写
-1
+
+缩写的使用需要「正确」且「合适」。缩写最好是约定俗成的名称，包含原始词汇的主要音节，且一眼看去能无歧义的对应原始词汇。
+
+* `context` -> `ctx` (✔)
+* `temporary` -> `tmp` (✔)
+* `distribution` -> `dist` (✔)
+* `visited` -> `vis` (❌)
 
 ### 使用准确的词汇
 
@@ -23,3 +33,8 @@ size = len(s.encode())
 print(f"{s!r}的长度是{length}，大小为{size}字节，包含{count}个字符'a'")
 # 'aaabc⭐'的长度是6，大小为8字节，包含3个字符'a'
 ```
+
+### 使用专业的词汇
+
++ 描述游戏道具的数量：`quantity` 好于 `item_count`
++ 描述网格的数量：`area`（面积）好于 `grid_count`
