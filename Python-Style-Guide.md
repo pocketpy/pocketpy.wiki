@@ -1,15 +1,74 @@
+## 缩进
 
-## 命名规范
+使用4个空格缩进，不要使用`TAB`。
 
-+ 类，`CamelCase`
-+ 函数和变量，`snake_case`
-+ 常量和枚举，`UPPER_CASE`或者`CamelCase`
-+ 匿名索引变量，`_0`，`_1`，`_2`
+## 字符串
+
+```python
+# 优先使用单引号
+s = 'this is a string'
+
+# 除非单引号本身是字符串的一部分
+s = "this ' is single quote"
+```
+
+## 文档字符串
+```python
+
+def f():
+    """Multiline comment
+
+    some comment here......
+    """
+
+def g():
+    """Single line comment"""
+```
+
+## 空格
+
+```python
+# 在`,`或`:`后面加一个空格
+a, b = 1, 2
+c = [1, 2, 3]
+d = {'key': 'value'}
+
+# 在运算符前后可以加空格
+res = 1 + 2
+if res < 2: pass
+# 也可以选择性的加空格，以表达运算优先级
+x = x*2 - 1
+hypot2 = x*x + y*y
+c = (a+b) * (a-b)
+
+# 在函数的类型注释`:`后面加空格
+def f(a: int, b: float): ...
+def g() -> int: ...
+
+# 在函数默认值`=`的前后加空格
+def f(a: int = 1, b: int | None = None): ...
+# 除非对应的函数参数无类型注释，此时不加空格
+def f(a=1, b=2): pass
+```
+
+## 命名
+
++ 类，`CapitalizedWords`
++ 函数和变量，`lower_case_with_underscores`
++ 常量和枚举，`UPPER_CASE_WITH_UNDERSCORES`或者`CapitalizedWords`
++ 匿名有序变量，`_0`，`_1`，`_2`
 + 丢弃的变量，`_`
++ 部分标准库函数，`lowercase`
+
+以下是一些约定名称：
++ `self`，实例方法的第一个参数
++ `cls`，类方法以及`__new__`的第一个参数
 
 ### 使用缩写
 
-缩写的使用需要「正确」且「合适」。缩写最好是约定俗成的名称，包含原始词汇的主要音节，且一眼看去能无歧义的对应原始词汇。
+只在临时变量和内部实现中使用缩写。
+
+缩写最好是约定俗成的名称，包含原始词汇的主要音节，且一眼看去能无歧义的对应原始词汇。
 
 * `context` -> `ctx` (✔)
 * `temporary` -> `tmp` (✔)
@@ -40,3 +99,21 @@ print(f"{s!r}的长度是{length}，大小为{size}字节，包含{count}个字�
 
 + 描述游戏道具的数量：`quantity` 好于 `item_count`
 + 描述网格的数量：`area`（面积）好于 `grid_count`
+
+## 编码相关
+
+对`None`的判断使用`is not`
+
+```python
+# correct
+if x is not None:
+    ...
+
+# wrong
+if x != None:
+    ...
+```
+
+## 参考
+
+https://peps.python.org/pep-0008/
