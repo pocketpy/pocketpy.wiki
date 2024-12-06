@@ -12,18 +12,33 @@ s = 'this is a string'
 s = "this ' is single quote"
 ```
 
-## 文档字符串
+## 文档注释
 ```python
 
 def f():
-    """Multiline comment
+    """这是一段多行文档注释
 
-    some comment here......
+    这里是一些内容，文档注释是部分支持markdown的。
     """
 
 def g():
-    """Single line comment"""
+    """这是一段单行的文档注释。"""
 ```
+
+使用自然语言描述函数的功能，不要枚举每个参数和返回值。
+
+```python
+# 正确写法
+def add(a: int, b: int):
+    """Add two integers."""
+
+# 错误写法
+def add(a: int, b: int):
+    """
+    @param a, the first arg
+    @param b, the second arg
+    @return, the result of a+b
+    """
 
 ## 空格
 
@@ -105,11 +120,11 @@ print(f"{s!r}的长度是{length}，大小为{size}字节，包含{count}个字�
 对`None`的判断使用`is not`
 
 ```python
-# correct
+# 正确写法
 if x is not None:
     ...
 
-# wrong
+# 错误写法
 if x != None:
     ...
 ```
