@@ -64,6 +64,10 @@ def g() -> int: ...
 def f(a: int = 1, b: int | None = None): ...
 # 除非对应的函数参数无类型注释，此时不加空格
 def f(a=1, b=2): pass
+
+# 以kv参数调用函数时不加空格
+print(1, 2, 3, end='', sep=',')
+f(a=10, b=20)
 ```
 
 ## 命名
