@@ -33,7 +33,7 @@ def g():
 ```python
 # 正确写法
 def add(a: int, b: int):
-    """Add two integers."""
+    """Add two integers `a` and `b`."""
 
 # 错误写法
 def add(a: int, b: int):
