@@ -128,6 +128,18 @@ map = [[1, 2, 3], [4, 5, 6]]
 type = some_thing.type
 ```
 
+### 内部函数和类
+
+使用单下划线`_`开头表示一个内部函数，永远不要使用双下划线`__`开头（除非是magic method）。
+
+```python
+def _internal_func():
+    """This is an internal function."""
+
+class _InternalClass:
+    def _internal_f(self): pass
+```
+
 ## 导入包
 
 1. 先导入标准库的包
@@ -145,7 +157,7 @@ from ..utils import logger
 
 ## 编码相关
 
-对`None`的判断使用`is not`
+对`None`的判断使用`is not`，不要对`True`和`False`做判断。
 
 ```python
 # 正确写法
@@ -153,8 +165,37 @@ if x is not None: pass
 
 # 错误写法
 if x != None: pass
+
+# 正确写法
+x = True
+if x: pass
+if not x: pass
+
+# 错误写法
+if x == True: pass
+if x is True: pass
+if x != False: pass
 ```
 
+if语句的表达式隐式调用了`bool`转换，可以用来判断容器是否为空。
+
+```python
+not_empty_list = [1]
+not_empty_string = '1'
+truth = True
+
+if not_empty_list:
+    print('true value')
+
+if not_empty_string:
+    print('true value')
+
+if truth:
+    print('true value')
+
+# 也可以显式判空
+if len(not_empty_list) > 0: pass
+```
 
 ## 参考
 
