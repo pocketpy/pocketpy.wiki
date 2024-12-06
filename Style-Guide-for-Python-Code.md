@@ -101,7 +101,7 @@ f(a=10, b=20)
 
 ```python
 # 错误做法：在公开的函数参数中缩写
-def some_public_function(ctx, req_id, data):
+def some_pub_fn(ctx, req_id, data):
     pass
 
 # 正确做法
