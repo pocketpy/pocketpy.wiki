@@ -115,6 +115,21 @@ print(f"{s!r}的长度是{length}，大小为{size}字节，包含{count}个字�
 + 描述游戏道具的数量：`quantity` 好于 `item_count`
 + 描述网格的数量：`area`（面积）好于 `grid_count`
 
+## 导入包
+
+1. 先导入标准库的包
+2. 再导入依赖的第三方库的包
+3. 最后导入当前项目的包
+
+```python
+from typing import Any
+from collections import deque
+
+from array2d import array2d
+
+from ..utils import logger
+```
+
 ## 编码相关
 
 对`None`的判断使用`is not`
