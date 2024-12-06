@@ -13,6 +13,9 @@ s = "this ' is single quote"
 ```
 
 ## 文档注释
+
+总是使用双引号表示文档注释。
+
 ```python
 
 def f():
