@@ -119,6 +119,15 @@ print(f"{s!r}的长度是{length}，大小为{size}字节，包含{count}个字�
 + 描述游戏道具的数量：`quantity` 好于 `item_count`
 + 描述网格的数量：`area`（面积）好于 `grid_count`
 
+### 尽量不要和内置变量同名
+
+```python
+# 错误做法，和`builtins.map`重名
+map = [[1, 2, 3], [4, 5, 6]]
+# 错误做法，和`builtins.type`重名
+type = some_thing.type
+```
+
 ## 导入包
 
 1. 先导入标准库的包
