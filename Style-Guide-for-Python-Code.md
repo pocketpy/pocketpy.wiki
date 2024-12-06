@@ -98,6 +98,17 @@ f(a=10, b=20)
 * `distribution` -> `dist` (✔)
 * `visited` -> `vis` (❌)
 
+
+```python
+# 错误做法：在公开的函数参数中缩写
+def some_public_function(ctx, req_id, data):
+    pass
+
+# 正确做法
+def some_public_function(context, request_id, data):
+    pass
+```
+
 ### 使用准确的词汇
 
 命名应该表达「准确」的含义，尤其是存在多个近义词时。
