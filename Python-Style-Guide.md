@@ -121,13 +121,12 @@ print(f"{s!r}的长度是{length}，大小为{size}字节，包含{count}个字�
 
 ```python
 # 正确写法
-if x is not None:
-    ...
+if x is not None: pass
 
 # 错误写法
-if x != None:
-    ...
+if x != None: pass
 ```
+
 
 ## 参考
 
