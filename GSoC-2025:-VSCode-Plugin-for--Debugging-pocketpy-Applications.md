@@ -9,43 +9,48 @@ This project addresses these gaps by developing a dedicated VS Code extension. L
 The main work of this project can be divided into two parts:
 1. Implementing a complete debugger and DAP (Debug Adapter Protocol) server based on the `py_settrace` function provided by pocketpy.
 2. Developing a VS Code extension that connects to the debugger adapter and provides a visualization for the line profiler.
+
 ## pocketpy Component
 
-Repository: [pocketpy/pocketpy](https://github.com/pocketpy/pocketpy)  
-My Contributions: [My PRs](https://github.com/pocketpy/pocketpy/pulls?q=is%3Apr+author%3Alightovernight)
+This part of the work focuses on contributions made directly to the **pocketpy** core repository. The goal was to enhance its runtime capabilities and extend it with essential developer tools, particularly debugging support through the Debug Adapter Protocol (DAP). My contributions mainly include the following:
 
 1. **Cross-Platform Socket Module**: Built a robust networking module with features including:
-   - Socket creation specifying family, type, and protocol.
-   - Binding to hostnames/ports, listening with backlog, and accepting connections (with client details).
-   - Connecting to servers, sending/receiving data with buffers and limits.
-   - Closing sockets, setting blocking/non-blocking modes, handling invalids, and retrieving error codes.
+
+   * Socket creation specifying family, type, and protocol.
+   * Binding to hostnames/ports, listening with backlog, and accepting connections (with client details).
+   * Connecting to servers, sending/receiving data with buffers and limits.
+   * Closing sockets, setting blocking/non-blocking modes, handling invalids, and retrieving error codes.
 
 2. **Full Debugger with DAP Support**: Integrated a comprehensive debugger with:
-   - DAP requests like initialize, setBreakpoints, attach, launch, next, stepIn, stepOut, continue, stackTrace, scopes, variables, threads, configurationDone, ready, evaluate, exceptionInfo.
-   - Events such as exited with code, stop by reason, output by category, and initialized.
-   - Core functionalities including breakpoints, variable inspection/expansion, stack traces, expression evaluation, and exception pausing.
-   - Seamless interaction with VSCode via DAP.
+
+   * DAP requests like initialize, setBreakpoints, attach, launch, next, stepIn, stepOut, continue, stackTrace, scopes, variables, threads, configurationDone, ready, evaluate, exceptionInfo.
+   * Events such as exited with code, stop by reason, output by category, and initialized.
+   * Core functionalities including breakpoints, variable inspection/expansion, stack traces, expression evaluation, and exception pausing.
+   * Seamless interaction with VSCode via DAP.
 
 3. **DAP Extension for Proactive Errors and Readiness**: Extended protocol for:
-   - Server-initiated error messages via custom "pkpy/fatalError" events.
-   - Support for custom "ready" requests.
-   - Enhanced real-time debugging and readiness verification.
+
+   * Server-initiated error messages via custom "pkpy/fatalError" events.
+   * Support for custom "ready" requests.
+   * Enhanced real-time debugging and readiness verification.
+
 
 ## VSCode Extension Component
 
-Repository: [pocketpy/pocketpy-vscode-extension](https://github.com/pocketpy/pocketpy-vscode-extension)  
-Available for download: [pocketpy on VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=pocketpy.pocketpy)
+Complementing the core debugger implementation, this part of the project focuses on the **VS Code extension**. The extension bridges the pocketpy debugger with the editor, providing developers with an accessible and efficient workflow. It not only implements DAP support but also introduces performance profiling features through line profiler visualization. The main contributions are as follows:
 
 1. **DAP Protocol Support**: Handles standard and custom DAP for flexible debugging, with features including:
-   - Support for launch and attach modes.
-   - Custom 'ready' request for verifying debugger readiness.
-   - Timeout detection to handle startup failures in launch mode.
-   - Adaptations for server constraints, ensuring reliable connections.
+
+   * Support for launch and attach modes.
+   * Custom 'ready' request for verifying debugger readiness.
+   * Timeout detection to handle startup failures in launch mode.
+   * Adaptations for server constraints, ensuring reliable connections.
 
 2. **Line Profiler Visualization**: Provides features such as:
-   - Loading and displaying profiler files in VSCode.
-   - Locking associated files to prevent unintended modifications.
-   - Exiting the mode via Esc key or right-click context menu.
+
+   * Loading and displaying profiler files in VSCode.
+   * Locking associated files to prevent unintended modifications.
+   * Exiting the mode via Esc key or right-click context menu.
 
 # Visual Demonstrations
 
