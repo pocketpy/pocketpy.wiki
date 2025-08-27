@@ -1,4 +1,7 @@
-# What Did I Do?
+# Overview
+The primary goal of this project is to provide full debugger support for pocketpy, enabling users to conveniently debug pocketpy applications within VS Code. In addition, the project aims to deliver an intuitive line profiler visualization tool for pkpy applications, allowing users to efficiently analyze and optimize performance directly in VS Code.
+
+# Contributions
 
 My work is divided into two main components: pocketpy and VSCode extension. For more details, see the repositories and my contributions linked below.
 
@@ -40,7 +43,7 @@ Available for download: [pocketpy on VSCode Marketplace](https://marketplace.vis
    - Locking associated files to prevent unintended modifications.
    - Exiting the mode via Esc key or right-click context menu.
 
-## Visual Demonstrations
+# Visual Demonstrations
 
 This section showcases the final frontend effects and user interfaces from the VSCode extension, including debugging sessions and profiler visualizations.
 
