@@ -1,10 +1,14 @@
 # Overview
-The primary goal of this project is to provide full debugger support for pocketpy, enabling users to conveniently debug pocketpy applications within VS Code. In addition, the project aims to deliver an intuitive line profiler visualization tool for pkpy applications, allowing users to efficiently analyze and optimize performance directly in VS Code.
+
+pocketpy is a lightweight Python interpreter known for its simplicity and portability, but it has long lacked essential tooling support such as debugging and performance profiling. These limitations have constrained its usability in larger projects and hindered developers from effectively testing and optimizing their applications.
+
+This project addresses these gaps by developing a dedicated VS Code extension. Leveraging the Debug Adapter Protocol (DAP), the extension introduces full debugger support for pocketpy, enabling breakpoints, variable inspection, and step-by-step execution within VS Code. In addition, it provides an intuitive line profiler visualization for pkpy applications, allowing developers to analyze and optimize performance directly in their development environment.
 
 # Contributions
 
-My work is divided into two main components: pocketpy and VSCode extension. For more details, see the repositories and my contributions linked below.
-
+The main work of this project can be divided into two parts:
+1. Implementing a complete debugger and DAP (Debug Adapter Protocol) server based on the `py_settrace` function provided by pocketpy.
+2. Developing a VS Code extension that connects to the debugger adapter and provides a visualization for the line profiler.
 ## pocketpy Component
 
 Repository: [pocketpy/pocketpy](https://github.com/pocketpy/pocketpy)  
@@ -45,7 +49,7 @@ Available for download: [pocketpy on VSCode Marketplace](https://marketplace.vis
 
 # Visual Demonstrations
 
-This section showcases the final frontend effects and user interfaces from the VSCode extension, including debugging sessions and profiler visualizations.
+This section showcases the final frontend effects and user interfaces from the VSCode extension.
 
 - **Debugger Interface in Action**:
   
@@ -59,18 +63,28 @@ This section showcases the final frontend effects and user interfaces from the V
   
   ![excbp](https://github.com/user-attachments/assets/0adf1f56-895e-4d6f-8c3f-b49023a5e619)
 
-# Conclusion
-I spent a productive summer vacation immersed in technical projects that significantly enhanced my skills. During the implementation of the Debug Adapter Protocol (DAP), a JSON-based RPC framework, I encountered the inherent limitations of the C language firsthand, which deepened my appreciation for the advanced mechanisms offered by other programming languages.
+# Future Work
 
-To improve the extensibility of the debugger module, I leveraged a variety of macro techniques in C. This approach not only achieved the desired flexibility but also expanded my understanding of C's macro system and its practical applications.
+Based on the current business requirements, the maturity of the debugger implementation, and the issues encountered during practical testing, no new features are planned for the near term. Future work will primarily focus on addressing the following aspects:
+1. **Occasional assertion failures**: Running the same application sometimes triggers assertion errors, though the issue cannot yet be reproduced consistently.
+2. **Lack of automated testing**: A comprehensive automated testing framework for the debugger has not been established, and testing is still performed manually.
+3. **Limited test coverage**: Current testing is based on a small set of cases, meaning potential issues may still exist. Continuous monitoring of user reports and timely bug fixes are required.
+4. **Performance and memory profiling**: No framework has been built for performance and memory usage analysis of the debugger. There is room for further optimization.
+5. **Error handling mechanism**: Error handling currently relies on assertions, printed error messages, and program exit. A more robust error recovery mechanism needs to be developed.
+6. **DAP protocol inconsistencies**: During testing, VS Code occasionally sends DAP requests that do not follow the standard `threads → stackTrace` sequence. It is unclear whether this behavior is specified in the DAP protocol or a potential bug in VS Code.
+7. **Extension conflicts**: There have been user reports of VS Code sending non-compliant DAP requests (e.g., `variablesReference` set to 0). Investigation suggests this is caused by conflicts with the `Python Debugger` extension, though the root cause remains unclear. Currently, the debugger does not handle such malformed requests.
+8. **Line profiler visualization limitations**: At present, line profiler visualization relies on CSS injection because VS Code has not yet provided the required APIs. It is not clear whether this approach may cause compatibility issues in certain VS Code versions. Continuous monitoring of VS Code’s release notes is required to track the availability of new APIs.
 
-Shifting to the development of the VSCode extension, I gained valuable insights into TypeScript's language features. By contrasting this with my experience in C programming, I better comprehended the rationale behind TypeScript's design choices.
+## Conclusion
 
-Furthermore, exploring the VSCode API honed my research abilities, equipping me with strategies to tackle complex problems methodically. It also taught me how to effectively balance project requirements with the API's inherent constraints, ensuring practical and efficient solutions.
+This summer project has been a highly rewarding experience, allowing me to gain both technical expertise and a deeper understanding of software development practices. During the implementation of the Debug Adapter Protocol (DAP), a JSON-based RPC framework, I encountered the limitations of the C language in practice. This process not only highlighted C’s constraints but also gave me a greater appreciation of the advanced features offered by other programming languages.
 
-I extend my sincere gratitude to my mentors, [@blueloveTH](https://github.com/blueloveTH) and [@zhs628](https://github.com/zhs628), for their timely responses to my queries about pocketpy and for their collaborative discussions on navigating business needs and technical trade-offs.
+To improve the extensibility of the debugger module, I applied a range of macro techniques in C. These methods successfully enhanced flexibility while also broadening my knowledge of the C macro system and its real-world applications.
 
-Looking ahead, I am committed to ongoing maintenance of the debugger and VSCode extension, incorporating new features as needed and addressing any emerging bugs to sustain their reliability.
+In the development of the VS Code extension, I strengthened my understanding of TypeScript’s language features. Comparing this experience with my work in C provided valuable insight into the design choices behind TypeScript. Furthermore, exploring the VS Code API significantly improved my ability to investigate and resolve technical challenges. It also taught me how to balance project requirements with the inherent constraints of an API, ensuring that the solutions implemented were both practical and efficient.
 
+I am especially grateful to my mentors, [[@blueloveTH](https://github.com/blueloveTH)](https://github.com/blueloveTH) and [[@zhs628](https://github.com/zhs628)](https://github.com/zhs628), for their timely guidance regarding pocketpy and for their thoughtful discussions on aligning technical solutions with business needs.
+
+Looking ahead, I will continue maintaining the debugger and VS Code extension, addressing reported issues, refining existing features, and introducing improvements to ensure long-term stability and usability.
 
 
