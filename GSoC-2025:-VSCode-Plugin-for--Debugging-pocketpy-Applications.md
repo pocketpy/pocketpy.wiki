@@ -75,7 +75,7 @@ Based on the current business requirements, the maturity of the debugger impleme
 7. **Extension conflicts**: There have been user reports of VS Code sending non-compliant DAP requests (e.g., `variablesReference` set to 0). Investigation suggests this is caused by conflicts with the `Python Debugger` extension, though the root cause remains unclear. Currently, the debugger does not handle such malformed requests.
 8. **Line profiler visualization limitations**: At present, line profiler visualization relies on CSS injection because VS Code has not yet provided the required APIs. It is not clear whether this approach may cause compatibility issues in certain VS Code versions. Continuous monitoring of VS Code’s release notes is required to track the availability of new APIs.
 
-## Conclusion
+# Conclusion
 
 This summer project has been a highly rewarding experience, allowing me to gain both technical expertise and a deeper understanding of software development practices. During the implementation of the Debug Adapter Protocol (DAP), a JSON-based RPC framework, I encountered the limitations of the C language in practice. This process not only highlighted C’s constraints but also gave me a greater appreciation of the advanced features offered by other programming languages.
 
