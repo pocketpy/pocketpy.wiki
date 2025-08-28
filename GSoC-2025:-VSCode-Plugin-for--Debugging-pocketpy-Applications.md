@@ -32,6 +32,9 @@ sequenceDiagram
 ```
 ## pocketpy Component
 
+Repository: [pocketpy/pocketpy](https://github.com/pocketpy/pocketpy)  
+My Contributions: [My PRs](https://github.com/pocketpy/pocketpy/pulls?q=is%3Apr+author%3Alightovernight)
+
 This part of the work focuses on contributions made directly to the **pocketpy** core repository. The goal was to enhance its runtime capabilities and extend it with essential developer tools, particularly debugging support through the Debug Adapter Protocol (DAP). My contributions mainly include the following:
 
 1. **Cross-Platform Socket Module**: Built a robust networking module with features including:
@@ -56,6 +59,9 @@ This part of the work focuses on contributions made directly to the **pocketpy**
 
 
 ## VSCode Extension Component
+
+Repository: [pocketpy/pocketpy-vscode-extension](https://github.com/pocketpy/pocketpy-vscode-extension)  
+Available for download: [pocketpy on VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=pocketpy.pocketpy)
 
 Complementing the core debugger implementation, this part of the project focuses on the **VS Code extension**. The extension bridges the pocketpy debugger with the editor, providing developers with an accessible and efficient workflow. It not only implements DAP support but also introduces performance profiling features through line profiler visualization. The main contributions are as follows:
 
