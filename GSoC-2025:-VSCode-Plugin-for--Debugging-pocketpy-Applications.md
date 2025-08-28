@@ -7,9 +7,29 @@ This project addresses these gaps by developing a dedicated VS Code extension. L
 # Contributions
 
 The main work of this project can be divided into two parts:
-1. Implementing a complete debugger and DAP (Debug Adapter Protocol) server based on the `py_settrace` function provided by pocketpy.
-2. Developing a VS Code extension that connects to the debugger adapter and provides a visualization for the line profiler.
 
+1. **The pocketpy component**: Contributions to the pocketpy core repository, focusing on enhancing runtime capabilities with a cross-platform socket module, a full debugger with DAP (Debug Adapter Protocol) support based on the py_settrace function, and extensions for proactive errors and readiness.
+
+2. **The VSCode extension component**: Development of a VS Code extension that implements DAP protocol support for connecting to the debugger adapter and provides line profiler visualization features.
+
+Regarding your feedback on the diagram, here's an updated version using Mermaid to represent the relationships as a sequence diagram (时序图), showing the interactions and sequence of calls between the modules:
+
+```mermaid
+sequenceDiagram
+    participant pocketpy
+    participant PySettrace as py_settrace
+    participant DebuggerServer as Debugger Server (DAP module)
+    participant Socket as Socket Module
+    participant DebuggerCore as Debugger Core
+
+    pocketpy->>PySettrace: Provides callback function
+    DebuggerServer->>PySettrace: Registers callback
+    DebuggerServer->>Socket: Calls for read/send info
+    Socket->>DebuggerServer: Receives/sends messages
+    DebuggerServer->>DebuggerServer: Parses DAP request
+    DebuggerServer->>DebuggerCore: Calls to parse and save frame stack info (from py_Frame struct)
+    DebuggerCore->>DebuggerServer: Returns formatted DAP types
+```
 ## pocketpy Component
 
 This part of the work focuses on contributions made directly to the **pocketpy** core repository. The goal was to enhance its runtime capabilities and extend it with essential developer tools, particularly debugging support through the Debug Adapter Protocol (DAP). My contributions mainly include the following:
@@ -88,7 +108,7 @@ To improve the extensibility of the debugger module, I applied a range of macro 
 
 In the development of the VS Code extension, I strengthened my understanding of TypeScript’s language features. Comparing this experience with my work in C provided valuable insight into the design choices behind TypeScript. Furthermore, exploring the VS Code API significantly improved my ability to investigate and resolve technical challenges. It also taught me how to balance project requirements with the inherent constraints of an API, ensuring that the solutions implemented were both practical and efficient.
 
-I am especially grateful to my mentors, [[@blueloveTH](https://github.com/blueloveTH)](https://github.com/blueloveTH) and [[@zhs628](https://github.com/zhs628)](https://github.com/zhs628), for their timely guidance regarding pocketpy and for their thoughtful discussions on aligning technical solutions with business needs.
+I am especially grateful to my mentors, [@blueloveTH](https://github.com/blueloveTH) and [@zhs628](https://github.com/zhs628), for their timely guidance regarding pocketpy and for their thoughtful discussions on aligning technical solutions with business needs.
 
 Looking ahead, I will continue maintaining the debugger and VS Code extension, addressing reported issues, refining existing features, and introducing improvements to ensure long-term stability and usability.
 
