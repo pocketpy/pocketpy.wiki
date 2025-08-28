@@ -95,15 +95,11 @@ This section showcases the final frontend effects and user interfaces from the V
 
 # Future Work
 
-Based on the current business requirements, the maturity of the debugger implementation, and the issues encountered during practical testing, no new features are planned for the near term. Future work will primarily focus on addressing the following aspects:
-1. **Occasional assertion failures**: Running the same application sometimes triggers assertion errors, though the issue cannot yet be reproduced consistently.
-2. **Lack of automated testing**: A comprehensive automated testing framework for the debugger has not been established, and testing is still performed manually.
-3. **Limited test coverage**: Current testing is based on a small set of cases, meaning potential issues may still exist. Continuous monitoring of user reports and timely bug fixes are required.
-4. **Performance and memory profiling**: No framework has been built for performance and memory usage analysis of the debugger. There is room for further optimization.
-5. **Error handling mechanism**: Error handling currently relies on assertions, printed error messages, and program exit. A more robust error recovery mechanism needs to be developed.
-6. **DAP protocol inconsistencies**: During testing, VS Code occasionally sends DAP requests that do not follow the standard `threads → stackTrace` sequence. It is unclear whether this behavior is specified in the DAP protocol or a potential bug in VS Code.
-7. **Extension conflicts**: There have been user reports of VS Code sending non-compliant DAP requests (e.g., `variablesReference` set to 0). Investigation suggests this is caused by conflicts with the `Python Debugger` extension, though the root cause remains unclear. Currently, the debugger does not handle such malformed requests.
-8. **Line profiler visualization limitations**: At present, line profiler visualization relies on CSS injection because VS Code has not yet provided the required APIs. It is not clear whether this approach may cause compatibility issues in certain VS Code versions. Continuous monitoring of VS Code’s release notes is required to track the availability of new APIs.
+Based on the current business requirements, the maturity of the debugger implementation, and the issues encountered during practical testing, no new features are planned for the near term. Future work will primarily focus on fix potential bugs and user reports, addressing the following aspects:
+1. **Error handling mechanism**: Error handling currently relies on assertions, printed error messages, and program exit. A more robust error recovery mechanism needs to be developed.
+2. **DAP protocol inconsistencies**: During testing, VS Code occasionally sends DAP requests that do not follow the standard `threads → stackTrace` sequence. It is unclear whether this behavior is specified in the DAP protocol or a potential bug in VS Code.
+3. **Extension conflicts**: There have been user reports of VS Code sending non-compliant DAP requests (e.g., `variablesReference` set to 0). Investigation suggests this is caused by conflicts with the `Python Debugger` extension, though the root cause remains unclear. Currently, the debugger does not handle such malformed requests.
+4. **Line profiler visualization limitations**: At present, line profiler visualization relies on CSS injection because VS Code has not yet provided the required APIs. It is not clear whether this approach may cause compatibility issues in certain VS Code versions. Continuous monitoring of VS Code’s release notes is required to track the availability of new APIs.
 
 # Conclusion
 
