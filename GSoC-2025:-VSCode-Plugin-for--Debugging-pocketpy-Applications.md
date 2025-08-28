@@ -12,7 +12,6 @@ The main work of this project can be divided into two parts:
 
 2. **The VSCode extension component**: Development of a VS Code extension that implements DAP protocol support for connecting to the debugger adapter and provides line profiler visualization features.
 
-Regarding your feedback on the diagram, here's an updated version using Mermaid to represent the relationships as a sequence diagram (时序图), showing the interactions and sequence of calls between the modules:
 
 ```mermaid
 sequenceDiagram
