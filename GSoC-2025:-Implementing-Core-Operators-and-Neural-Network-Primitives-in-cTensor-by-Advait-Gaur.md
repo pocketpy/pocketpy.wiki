@@ -80,6 +80,54 @@ To validate `cTensor`'s core promise of operating on resource-constrained device
 
 This successful test confirms that `cTensor` It is not just a theoretical library but a viable tool for on-device ML, capable of running real-world inference tasks on memory-limited hardware.
 
+## GSoC Pull Request Timeline
+
+### Before Community Bonding Period
+* [[Feat] Add CMake configuration for cTensor project](https://github.com/pocketpy/cTensor/pull/5)  
+* [[Fix] Fixed Main.c](https://github.com/pocketpy/cTensor/pull/9)  
+
+### Community Bonding Period
+* [[Feat] Add Test Suite for cTensor](https://github.com/pocketpy/cTensor/pull/14)  
+* [[Doc] Update README.md with CI/CD Information and Feature Status](https://github.com/pocketpy/cTensor/pull/15)  
+
+### Phase 1: Core Operators and Utilities
+* [[Extended] Test Cases for initial 7 Operators + Macro Functionality](https://github.com/pocketpy/cTensor/pull/16)  
+* [[Feat] New Operators — Power, Square, Reciprocal, Division](https://github.com/pocketpy/cTensor/pull/17)  
+* [[Fix] Update tolerance precision to 4 and adjust test results](https://github.com/pocketpy/cTensor/pull/18)  
+* [[Fix] Correct gradient calculation for broadcasting + add backward tests](https://github.com/pocketpy/cTensor/pull/19)  
+* [[Extended] Add test cases for Div, Pow, Reciprocal, and Square](https://github.com/pocketpy/cTensor/pull/20)  
+* [[Fix] Broadcasting mechanism aligned with PyTorch scheme](https://github.com/pocketpy/cTensor/pull/21)  
+* [[Feat] Backwards pass for Sub, ReLU, and Linear ops](https://github.com/pocketpy/cTensor/pull/22)  
+* [[Feat] Autograd support for Min and Max tensor operations](https://github.com/pocketpy/cTensor/pull/23)  
+* [[Fix] Stabilize backpropagation for Sum and Mean](https://github.com/pocketpy/cTensor/pull/24)  
+* [[Fix] Broadcasting in Division and Power operations + tests](https://github.com/pocketpy/cTensor/pull/25)  
+* [[Doc] Update README to reflect implementation status](https://github.com/pocketpy/cTensor/pull/27)  
+* [[Feat] Add standard activation functions](https://github.com/pocketpy/cTensor/pull/28)  
+* [[Feat] Implement `Tensor_abs` operator + tests](https://github.com/pocketpy/cTensor/pull/29)  
+* [[Feat] Add MSE, MAE, and Huber loss functions](https://github.com/pocketpy/cTensor/pull/30)  
+
+### Phase 2: Optimisers and Neural Network Components
+* [[Fix] Correct Softmax gradient](https://github.com/pocketpy/cTensor/pull/31)  
+* [[Test] Add Softmax forward and backward tests](https://github.com/pocketpy/cTensor/pull/32)  
+* [[Feat] Add AdaGrad, RMSProp, and Adam optimizers](https://github.com/pocketpy/cTensor/pull/33)  
+* [[Feat] Implement SGD with Momentum (SGDM)](https://github.com/pocketpy/cTensor/pull/34)  
+* [[Feat] Add weight decay support for all optimizers](https://github.com/pocketpy/cTensor/pull/35)  
+* [[Feat] Gradient clipping utilities for neural network training](https://github.com/pocketpy/cTensor/pull/36)  
+
+### Final Documentation and Cleanup
+* [[Style] Enforce consistent code formatting](https://github.com/pocketpy/cTensor/pull/37)  
+* [[Cleanup] Tidy up the build script](https://github.com/pocketpy/cTensor/pull/38)  
+* [[Doc] Add API documentation to `cten.h`](https://github.com/pocketpy/cTensor/pull/39)  
+
+## Future Work
+1. **Performance Profiling and Optimisation:**
+   - Establish a formal benchmarking suite to identify performance bottlenecks in key operators like `matmul` and convolutions.
+   - Investigate SIMD (Single Instruction, Multiple Data) optimisations where applicable to accelerate computations on compatible hardware.
+2. **Advanced Layer Support:**
+   - Implement convolutional layers (`Conv2D`) and pooling layers (`MaxPool2D`), which are essential for computer vision tasks.
+   - Add support for recurrent layers (`RNN`, `LSTM`) for sequence processing.
+3. **Broadcasting for `matmul`:** While element-wise broadcasting is implemented, extending this powerful feature to matrix multiplication would significantly improve flexibility and align `cTensor` more closely with libraries like PyTorch and NumPy.
+
 ## Future Work
 
 1. **Performance Profiling and Optimisation:**
