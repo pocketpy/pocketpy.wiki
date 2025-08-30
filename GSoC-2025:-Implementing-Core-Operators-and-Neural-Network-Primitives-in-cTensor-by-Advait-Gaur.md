@@ -120,15 +120,6 @@ This successful test confirms that `cTensor` It is not just a theoretical librar
 * [[Doc] Add API documentation to `cten.h`](https://github.com/pocketpy/cTensor/pull/39)  
 
 ## Future Work
-1. **Performance Profiling and Optimisation:**
-   - Establish a formal benchmarking suite to identify performance bottlenecks in key operators like `matmul` and convolutions.
-   - Investigate SIMD (Single Instruction, Multiple Data) optimisations where applicable to accelerate computations on compatible hardware.
-2. **Advanced Layer Support:**
-   - Implement convolutional layers (`Conv2D`) and pooling layers (`MaxPool2D`), which are essential for computer vision tasks.
-   - Add support for recurrent layers (`RNN`, `LSTM`) for sequence processing.
-3. **Broadcasting for `matmul`:** While element-wise broadcasting is implemented, extending this powerful feature to matrix multiplication would significantly improve flexibility and align `cTensor` more closely with libraries like PyTorch and NumPy.
-
-## Future Work
 
 1. **Performance Profiling and Optimisation:**
    - Establish a formal benchmarking suite to identify performance bottlenecks in key operators like `matmul` and convolutions.
