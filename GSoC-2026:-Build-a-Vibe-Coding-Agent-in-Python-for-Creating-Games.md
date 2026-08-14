@@ -1,5 +1,3 @@
-# Google Summer of Code 2026 — Final Work Report
-
 **Contributor:** Steve Chen
 
 **Organization:** Python Software Foundation (pocketpy)
