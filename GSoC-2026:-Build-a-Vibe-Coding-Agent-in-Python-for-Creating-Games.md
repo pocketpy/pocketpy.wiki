@@ -159,7 +159,7 @@ deployable version** to actually run.
 - **#3** — [Vibe agent](https://github.com/pocketpy/godot-vibe-plugin/pull/3) — merged 2026-07-02 (53 commits; mid-term deliverable).
 - **#4** — [v2](https://github.com/pocketpy/godot-vibe-plugin/pull/4) — merged 2026-08-12 (91 commits; the modular v2 rewrite — main final deliverable).
 - **#5** — [small fixes](https://github.com/pocketpy/godot-vibe-plugin/pull/5) — merged 2026-08-17 (deployment/config fixes: host binding, `env.example`, project settings).
-- **#6** — [fix guard vibe client http nodes against null on startup](https://github.com/pocketpy/godot-vibe-plugin/pull/6) — open (4 commits; hardens plugin startup).
+- **#6** — [fix guard vibe client http nodes against null on startup](https://github.com/pocketpy/godot-vibe-plugin/pull/6) — merged (4 commits; hardens plugin startup).
 
 **Where the work lives in `v2`, for a fast read:**
 
